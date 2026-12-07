@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+echo Starting official MISP first...
+call misp\START_MISP.bat
+echo Starting Splunk and the threat-intelligence bridge...
+call START_PROJECT.bat

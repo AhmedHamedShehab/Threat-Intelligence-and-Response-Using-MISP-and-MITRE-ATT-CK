@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "automated_unit_tests": {
+    "passed": 4,
+    "failed": 0,
+    "tests": [
+      "test_benign_control_does_not_match",
+      "test_expected_event_count",
+      "test_match_is_high_severity",
+      "test_three_indicators_match"
+    ]
+  },
+  "detector_run": {
+    "events": 4,
+    "ioc_matches": 3,
+    "benign_no_match": 1,
+    "expected_outcomes": [
+      "EVT-1001 MATCH",
+      "EVT-1002 MATCH",
+      "EVT-1003 MATCH",
+      "EVT-1004 NO MATCH"
+    ]
+  },
+  "python_compile": "PASS",
+  "docker_available_in_build_environment": false,
+  "misp_container_test": "NOT RUN \u2014 Docker unavailable",
+  "splunk_container_test": "NOT RUN \u2014 Docker unavailable",
+  "screenshots": "Illustrative mockups only; not live platform captures"
+}

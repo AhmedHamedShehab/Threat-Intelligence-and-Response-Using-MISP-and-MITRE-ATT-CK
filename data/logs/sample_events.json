@@ -1,0 +1,51 @@
+[
+  {
+    "event_id": "EVT-1001",
+    "timestamp": "2026-12-07T10:00:00Z",
+    "event_type": "dns_query",
+    "src_ip": "192.0.2.10",
+    "domain": "updates-example.invalid",
+    "user": "student1",
+    "host": "LAB-WIN10",
+    "mitre_techniques": [
+      "T1566.002"
+    ],
+    "description": "Simulated phishing-link DNS lookup"
+  },
+  {
+    "event_id": "EVT-1002",
+    "timestamp": "2026-12-07T10:02:00Z",
+    "event_type": "network_connection",
+    "src_ip": "192.0.2.10",
+    "dest_ip": "198.51.100.23",
+    "dest_port": 443,
+    "host": "LAB-WIN10",
+    "mitre_techniques": [
+      "T1071.001"
+    ],
+    "description": "Simulated outbound connection"
+  },
+  {
+    "event_id": "EVT-1003",
+    "timestamp": "2026-12-07T10:04:00Z",
+    "event_type": "file_execution",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "file_name": "invoice_viewer_demo.exe",
+    "host": "LAB-WIN10",
+    "mitre_techniques": [
+      "T1204.002"
+    ],
+    "description": "Synthetic file hash event"
+  },
+  {
+    "event_id": "EVT-1004",
+    "timestamp": "2026-12-07T10:06:00Z",
+    "event_type": "normal_web",
+    "src_ip": "192.0.2.11",
+    "dest_ip": "203.0.113.8",
+    "domain": "example.com",
+    "host": "LAB-WIN11",
+    "mitre_techniques": [],
+    "description": "Benign control event"
+  }
+]

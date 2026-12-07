@@ -1,0 +1,29 @@
+[
+  {
+    "type": "ip-dst",
+    "value": "198.51.100.23",
+    "source": "MISP-demo",
+    "description": "Reserved documentation IP for simulated C2",
+    "mitre": [
+      "T1071.001"
+    ]
+  },
+  {
+    "type": "domain",
+    "value": "updates-example.invalid",
+    "source": "MISP-demo",
+    "description": "Reserved invalid domain for phishing simulation",
+    "mitre": [
+      "T1566.002"
+    ]
+  },
+  {
+    "type": "sha256",
+    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "MISP-demo",
+    "description": "Synthetic SHA-256 indicator",
+    "mitre": [
+      "T1204.002"
+    ]
+  }
+]

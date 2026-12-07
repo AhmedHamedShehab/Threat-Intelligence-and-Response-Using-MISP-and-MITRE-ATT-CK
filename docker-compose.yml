@@ -1,0 +1,28 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: misp-splunk
+    environment:
+      SPLUNK_START_ARGS: ${SPLUNK_START_ARGS:---accept-license}
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-ChangeThisLabPassword123!}
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+    ports: ["8000:8000","8088:8088","9997:9997"]
+    volumes:
+      - ./splunk/etc/apps/misp_threat_intel:/opt/splunk/etc/apps/misp_threat_intel
+      - ./data/logs:/var/log/misp-lab
+      - splunk_data:/opt/splunk/var
+    restart: unless-stopped
+  threat-bridge:
+    build: ./app
+    container_name: misp-threat-bridge
+    environment:
+      MISP_URL: ${MISP_URL:-}
+      MISP_API_KEY: ${MISP_API_KEY:-}
+      MISP_VERIFY_TLS: ${MISP_VERIFY_TLS:-false}
+      IOC_FILE: /app/data/iocs/iocs.json
+      LOG_FILE: /app/data/logs/threat_events.jsonl
+    ports: ["8080:8080"]
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
+volumes:
+  splunk_data:
